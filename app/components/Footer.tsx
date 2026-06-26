@@ -1,17 +1,20 @@
-const columns = [
-  {
-    title: "Destinos principales",
-    links: [
-      "Hoteles en Estados Unidos",
-      "Hoteles en República Dominicana",
-      "Hoteles en México",
-      "Hoteles en Puerto Rico",
-      "Hoteles en Guatemala",
-      "Hoteles en Perú",
-      "Hoteles en Honduras",
-      "Hoteles en España",
-    ],
-  },
+import Link from "next/link";
+
+const destinationColumn = {
+  title: "Destinos principales",
+  links: [
+    { label: "Hoteles en Estados Unidos", destination: "Estados Unidos" },
+    { label: "Hoteles en República Dominicana", destination: "República Dominicana" },
+    { label: "Hoteles en México", destination: "México" },
+    { label: "Hoteles en Puerto Rico", destination: "Puerto Rico" },
+    { label: "Hoteles en Guatemala", destination: "Guatemala" },
+    { label: "Hoteles en Perú", destination: "Perú" },
+    { label: "Hoteles en Honduras", destination: "Honduras" },
+    { label: "Hoteles en España", destination: "España" },
+  ],
+};
+
+const staticColumns = [
   {
     title: "Soporte y preguntas frecuentes",
     links: [
@@ -53,7 +56,27 @@ export default function Footer() {
       <div className="mx-auto max-w-[1280px]">
         <p className="mb-6 text-lg font-semibold">expedia group™</p>
         <div className="grid grid-cols-2 gap-6 text-sm md:grid-cols-5">
-          {columns.map((col) => (
+          {/* Columna de destinos: conectada a /search */}
+          <div>
+            <p className="mb-2 font-semibold text-gray-700">
+              {destinationColumn.title}
+            </p>
+            <ul className="space-y-1">
+              {destinationColumn.links.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    className="text-[#00114a] underline"
+                    href={`/search?destination=${encodeURIComponent(link.destination)}`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Resto de columnas: aún sin página destino, quedan como placeholder */}
+          {staticColumns.map((col) => (
             <div key={col.title}>
               <p className="mb-2 font-semibold text-gray-700">{col.title}</p>
               <ul className="space-y-1">
